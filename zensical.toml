@@ -3,8 +3,9 @@ site_name = "Zensical Panzoom"
 site_author = "PLAYG0N"
 
 site_url = "https://playg0n.github.io/zensical-panzoom/"
+repo_url = "https://github.com/PLAYG0N/zensical-panzoom"
 
-##panzoom
+#panzoom
 extra_css = ["stylesheets/panzoom.css"]
 extra_javascript = ["javascripts/panzoom.min.js", "javascripts/zoompan.js"]
 
@@ -14,7 +15,7 @@ extra_javascript = ["javascripts/panzoom.min.js", "javascripts/zoompan.js"]
 [project.theme]
 
 language = "en"
-logo = "material/magnify-scan"
+# logo = "material/magnify-scan"
 features = [
     "announce.dismiss",
     "content.action.edit",
@@ -36,7 +37,7 @@ features = [
     "toc.follow",
 ]
 
-##panzoom
+#panzoom
 custom_dir = "overrides"
 
 [[project.theme.palette]]
@@ -49,6 +50,8 @@ scheme = "slate"
 toggle.icon = "lucide/moon"
 toggle.name = "Switch to light mode"
 
+
+#panzoom only neede for mermaid
 [project.markdown_extensions.pymdownx.superfences]
 custom_fences = [
   { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }
@@ -59,7 +62,7 @@ custom_fences = [
 [project.markdown_extensions.admonition]
 [project.markdown_extensions.pymdownx.details]
 
-##panzoom
+#panzoom
 [project.markdown_extensions.panzoom]
 full_screen = "true"
 always_show_hint = "false"
