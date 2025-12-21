@@ -14,6 +14,7 @@ function getStorageKey(boxId) {
 }
 
 function saveZoomState(boxId, transform) {
+  console.log(boxId);
   try {
     const key = getStorageKey(boxId);
     localStorage.setItem(
@@ -153,9 +154,14 @@ function activate_zoom_pan() {
     console.warn("Failed to parse panzoom data:", e);
   }
 
+  let box_counter = 0;
+
   boxes.forEach((box) => {
     let key = box.dataset.key;
     let elem;
+
+    let boxID = box_counter;
+    box_counter += 1;
 
     selectors.every((selector) => {
       elem = box.querySelector(selector);
@@ -207,7 +213,7 @@ function activate_zoom_pan() {
       });
 
       // Load saved zoom state or use initial zoom level
-      const savedState = loadZoomState(box.id);
+      const savedState = loadZoomState(boxID);
       if (savedState) {
         // Apply saved zoom state
         instance.zoomAbs(0, 0, savedState.scale);
@@ -225,7 +231,7 @@ function activate_zoom_pan() {
         clearTimeout(zoomSaveTimeout);
         zoomSaveTimeout = setTimeout(() => {
           const transform = instance.getTransform();
-          saveZoomState(box.id, transform);
+          saveZoomState(boxID, transform);
         }, SAVE_DEBOUNCE_DELAY_MS);
       });
       instance.on("pan", function () {
@@ -233,7 +239,7 @@ function activate_zoom_pan() {
         clearTimeout(panSaveTimeout);
         panSaveTimeout = setTimeout(() => {
           const transform = instance.getTransform();
-          saveZoomState(box.id, transform);
+          saveZoomState(boxID, transform);
         }, SAVE_DEBOUNCE_DELAY_MS);
       });
 
