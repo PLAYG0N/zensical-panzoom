@@ -3,6 +3,6 @@ name = "zensical-panzoom"
 version = "0.1.0"
 requires-python = ">=3.14"
 dependencies = [
-    "mkdocs-panzoom-plugin>=0.5.0",
-    "zensical>=0.0.13",
+    "mkdocs-panzoom-plugin>=0.6.0",
+    "zensical>=0.1.8",
 ]
